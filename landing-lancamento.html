@@ -67,13 +67,6 @@
   .mid-cta .cta-note{color:var(--ink-soft);}
   .on-dark .mid-cta .cta-note{color:#C9D3EA;}
 
-  /* faixa de rolagem */
-  .ticker{background:var(--fire-2);color:#fff;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 0;}
-  .ticker-track{display:inline-block;padding-left:100%;animation:scroll 32s linear infinite;}
-  .ticker-track span{margin:0 26px;}
-  .ticker-track span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold-2);transform:rotate(45deg);margin-right:26px;vertical-align:middle;}
-  @keyframes scroll{to{transform:translateX(-100%);}}
-
   /* topo */
   .hero{color:var(--cream);padding:44px 0 56px;overflow:hidden;position:relative;}
   .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 80% 35%, rgba(255,214,138,.2), transparent 62%);pointer-events:none;}
@@ -223,7 +216,7 @@
   /* aparecer ao rolar */
   .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
   .rv.in{opacity:1;transform:none;}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}.ticker-track{animation:none;}.btn{animation:none;}}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}.btn{animation:none;}}
 
   @media (max-width:900px){
     .strip .items{grid-template-columns:1fr;max-width:420px;}
@@ -283,19 +276,6 @@
     checkoutUrl: "https://pay.kiwify.com.br/uaoskAx"
   };
 </script>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>Carrinho aberto até <span class="cl">29/10</span></span>
-    <span>Acesso imediato após a confirmação</span>
-    <span>Garantia de 7 dias</span>
-    <span>Preço de lançamento</span>
-    <span>Carrinho aberto até <span class="cl">29/10</span></span>
-    <span>Acesso imediato após a confirmação</span>
-    <span>Garantia de 7 dias</span>
-    <span>Preço de lançamento</span>
-  </div>
-</div>
 
 <header class="hero on-dark blue">
   <div class="wrap">

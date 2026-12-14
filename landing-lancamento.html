@@ -52,10 +52,15 @@
   .eyebrow{display:inline-block;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:7px 16px;border-radius:999px;margin-bottom:18px;}
 
   /* botões */
-  .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,var(--go) 0%,var(--go-2) 100%);color:#fff;font-weight:800;font-size:16px;letter-spacing:.01em;text-decoration:none;padding:19px 30px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 14px 30px rgba(39,132,73,.42);transition:transform .2s ease,box-shadow .2s ease;text-align:center;font-family:var(--sans);max-width:480px;}
-  .btn:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(39,132,73,.5);}
+  .btn{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,var(--go) 0%,var(--go-2) 100%);color:#fff;font-weight:600;font-size:17px;letter-spacing:.01em;text-decoration:none;padding:21px 36px;border-radius:12px;border:2px solid rgba(255,255,255,.3);cursor:pointer;box-shadow:0 16px 32px rgba(39,132,73,.46);transition:transform .2s ease,box-shadow .2s ease;text-align:center;font-family:var(--sans);max-width:480px;position:relative;animation:btnPulse 2.6s ease-out infinite;}
+  .btn::after{content:"";width:9px;height:9px;border-top:3px solid #fff;border-right:3px solid #fff;transform:rotate(45deg);flex:0 0 auto;transition:transform .2s ease;}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(39,132,73,.55);}
+  .btn:hover::after{transform:rotate(45deg) translate(2px,-2px);}
   .btn small{display:block;font-size:11.5px;font-weight:500;letter-spacing:.02em;opacity:.92;}
+  .btn b{font-weight:800;}
   .btn.block{display:flex;width:100%;max-width:none;}
+  @keyframes btnPulse{0%,100%{box-shadow:0 16px 32px rgba(39,132,73,.46),0 0 0 0 rgba(63,174,99,.45);}60%{box-shadow:0 16px 32px rgba(39,132,73,.46),0 0 0 16px rgba(63,174,99,0);}}
+  .sticky .btn{animation:none;}
   .cta-note{font-size:13px;color:#C9D3EA;margin:14px 0 0;}
   .center{text-align:center;}
   .mid-cta{text-align:center;margin-top:44px;}
@@ -101,6 +106,7 @@
 
   /* dor */
   .dor{color:var(--cream);}
+  .photo-dor{background-image:linear-gradient(180deg, rgba(15,36,84,.78) 0%, rgba(13,32,76,.84) 45%, rgba(10,25,64,.93) 100%), url("assets/foto-estrada.webp");background-size:cover;background-position:center 30%;background-repeat:no-repeat;}
   .scenes{display:grid;gap:14px;max-width:760px;margin:0 auto;}
   .scene{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--fire);border-radius:12px;padding:20px 24px;font-size:17px;color:#EEF2FB;}
   .turn{max-width:640px;margin:44px auto 0;text-align:center;font-family:var(--display);font-size:26px;font-weight:600;color:#fff;line-height:1.35;}
@@ -123,6 +129,16 @@
   .historia-card{max-width:800px;margin:0 auto 54px;background:var(--card);border-radius:20px;padding:34px;border:1px solid var(--line);display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:center;box-shadow:0 18px 40px rgba(18,48,107,.10);}
   .emblem{width:110px;height:110px;border-radius:50%;background:linear-gradient(160deg,#1F4E93,#123067);border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:56px;flex:0 0 auto;}
   .emblem .ic{stroke-width:2.2;}
+  .emblem.photo{background-image:url("assets/foto-rosto.webp");background-size:cover;background-position:center;}
+
+  /* banner com foto entre as regras e a oferta */
+  .photo-band{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center;background-image:url("assets/foto-brincando-hd.webp");background-size:cover;background-position:center 22%;padding:60px 0;}
+  .photo-band-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,25,64,.58) 0%, rgba(10,25,64,.85) 100%);}
+  .photo-band-content{position:relative;z-index:1;text-align:center;}
+  .pb-text{font-family:var(--display);font-size:25px;font-weight:700;color:#fff;max-width:620px;margin:0 auto 28px;line-height:1.35;text-wrap:balance;}
+
+  /* oferta: fundo liso, sem repetir o doodle */
+  .solid-navy{background:linear-gradient(180deg,var(--navy-2) 0%,var(--navy) 100%);}
   .historia-card h3{font-size:22px;margin-bottom:10px;}
   .historia-card p{color:var(--ink-soft);font-size:15.5px;}
   .historia-card .pull{font-family:var(--serif);font-style:italic;font-weight:700;font-size:18px;color:var(--ink);border-left:4px solid var(--fire);padding-left:16px;margin:16px 0 0;}
@@ -207,7 +223,7 @@
   /* aparecer ao rolar */
   .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
   .rv.in{opacity:1;transform:none;}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}.ticker-track{animation:none;}}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}.ticker-track{animation:none;}.btn{animation:none;}}
 
   @media (max-width:900px){
     .strip .items{grid-template-columns:1fr;max-width:420px;}
@@ -238,6 +254,8 @@
     .price-card .now{font-size:68px;}
     .verdade-inline .big{font-size:21px;}
     .turn{font-size:22px;}
+    .pb-text{font-size:20px;}
+    .photo-band{min-height:300px;padding:44px 0;}
     .sticky{gap:10px;padding:10px 12px;}
     .sticky .txt{font-size:12px;}
     .sticky .txt b{font-size:18px;}
@@ -288,9 +306,9 @@
   <div class="wrap grid">
     <div>
       <span class="eyebrow">Para mães, avós, tias e madrinhas</span>
-      <h1>Você se preocupa com o tipo de homem que seu filho vai se tornar — e sente que o tempo está passando sem um plano?</h1>
-      <p class="sub">O <b>Resgatando Meninos</b> nasceu da mesma angústia que você sente agora. É um caminho simples, de 30 dias, para formar o <b>caráter, a fé e a coragem</b> do seu filho — mesmo que você não saiba por onde começar.</p>
-      <a class="btn" href="#oferta">Sim, quero resgatar a masculinidade do meu filho!</a>
+      <h1>Seu filho vai virar homem de um jeito ou de outro. Você decide se é com intenção.</h1>
+      <p class="sub">O <b>Resgatando Meninos</b> é um caminho de 30 dias para formar o <b>caráter, a fé e a coragem</b> dele — mesmo que você não saiba por onde começar.</p>
+      <a class="btn" href="#oferta"><span>Sim, quero resgatar a <b>MASCULINIDADE</b> do meu filho!</span></a>
       <p class="cta-note">Pagamento seguro. Material 100% digital. Garantia de 7 dias.</p>
     </div>
     <div class="stack" aria-hidden="true">
@@ -306,7 +324,7 @@
   </div>
 </header>
 
-<section class="dor on-dark blue">
+<section class="dor on-dark photo-dor">
   <div class="wrap">
     <h2 class="sec-title rv">Se isso soa familiar, você não está sozinha</h2>
     <p class="sec-sub rv">Todo dia alguém fala com o seu filho: o próximo vídeo, o jogo online, a turma que ele quer impressionar. A pergunta é se você vai estar nessa conversa.</p>
@@ -347,7 +365,7 @@
     </div>
 
     <div class="mid-cta rv">
-      <a class="btn" href="#oferta">Sim, quero ajuda para compreender e orientar a masculinidade do meu filho!</a>
+      <a class="btn" href="#oferta"><span>Sim, quero ajuda para orientar a <b>MASCULINIDADE</b> do meu filho!</span></a>
       <p class="cta-note">Se você já se reconheceu até aqui, pode pular direto para a oferta.</p>
     </div>
   </div>
@@ -356,7 +374,7 @@
 <section class="solucao">
   <div class="wrap">
     <div class="historia-card rv">
-      <div class="emblem" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></div>
+      <div class="emblem photo" role="img" aria-label="Mãe e filho brincando juntos"></div>
       <div>
         <h3>Criado por uma mãe que viveu essa mesma angústia</h3>
         <p>Antes de ser um material, o Resgatando Meninos foi a resposta que uma mãe buscou para o próprio filho. Ela sentiu de perto o peso de formar sozinha o caráter de um menino, e transformou essa busca em um caminho simples, que qualquer mãe pode seguir dentro de casa.</p>
@@ -395,7 +413,7 @@
       </div>
     </div>
 
-    <div class="mid-cta rv"><a class="btn" href="#oferta">Sim, quero resgatar a masculinidade do meu filho!</a></div>
+    <div class="mid-cta rv"><a class="btn" href="#oferta"><span>Sim, quero resgatar a <b>MASCULINIDADE</b> do meu filho!</span></a></div>
   </div>
 </section>
 
@@ -411,11 +429,19 @@
       <div class="regra lock rv"><div class="tag">+ 8 regras</div><div class="body"><svg class="ic lock-ic"><use href="#i-lock"/></svg><span class="t">Só no material completo</span></div><div class="bottom-bar"></div></div>
     </div>
     <p class="note rv">As outras 8 regras, sobre coragem, gentileza, exemplo e muito mais, estão no ebook completo, acompanhadas do devocional, das atividades, do jogo da memória e do pôster do quarto.</p>
-    <div class="mid-cta rv"><a class="btn" href="#oferta">Sim, quero ajuda para compreender e orientar a masculinidade do meu filho!</a></div>
+    <div class="mid-cta rv"><a class="btn" href="#oferta"><span>Sim, quero ajuda para orientar a <b>MASCULINIDADE</b> do meu filho!</span></a></div>
   </div>
 </section>
 
-<section class="oferta on-dark blue" id="oferta">
+<div class="photo-band">
+  <div class="photo-band-overlay"></div>
+  <div class="wrap photo-band-content">
+    <p class="pb-text rv">Você não precisa fazer isso sozinha. Um passo por dia já muda a conversa com o seu filho.</p>
+    <a class="btn" href="#oferta"><span>Sim, quero resgatar a <b>MASCULINIDADE</b> do meu filho!</span></a>
+  </div>
+</div>
+
+<section class="oferta on-dark solid-navy" id="oferta">
   <div class="wrap">
     <h2 class="sec-title rv">Comece hoje a resgatar a masculinidade do seu filho</h2>
 
@@ -435,7 +461,7 @@
       <div class="from">de R$ <span data-price="from">97</span></div>
       <div class="now"><small>R$</small><span data-price="now">67</span></div>
       <div class="inst">ou <span data-price="inst">4x de R$ 16,75</span></div>
-      <a class="btn block" data-checkout href="#">Sim, quero resgatar a masculinidade do meu filho!</a>
+      <a class="btn block" data-checkout href="#"><span>Sim, quero resgatar a <b>MASCULINIDADE</b> do meu filho!</span></a>
       <div class="pay"><span>Pix</span><span>Cartão</span><span>Boleto</span></div>
       <p class="secure">Compra segura. Material 100% digital.</p>
       <div class="guarantee-line"><svg class="ic"><use href="#i-shieldcheck"/></svg>7 dias de garantia: não gostou, devolvemos tudo.</div>
@@ -459,7 +485,7 @@
     <p class="sig">Resgatando Meninos</p>
     <p><b>P.S.</b> O preço de lançamento vale até <b class="cl">29/10</b>.</p>
     <p><b>P.P.S.</b> Você tem 7 dias de garantia. Se não fizer sentido para a sua família, devolvemos o valor.</p>
-    <div class="center" style="margin-top:30px;"><a class="btn" href="#oferta">Sim, quero ajuda para compreender e orientar a masculinidade do meu filho!</a></div>
+    <div class="center" style="margin-top:30px;"><a class="btn" href="#oferta"><span>Sim, quero ajuda para orientar a <b>MASCULINIDADE</b> do meu filho!</span></a></div>
   </div>
 </section>
 
